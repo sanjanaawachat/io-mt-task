@@ -1,0 +1,19 @@
+<div class="container">
+    <div class="row">
+    <div class="col-md-6">
+        <app-todo-form [editobj]="editobjtodo" (emitupdatetodo)="onupdatedtodo($event)"
+            (emitnewtodo)="onaddtodoObj($event)">
+        </app-todo-form>
+    </div>
+
+    <div class="col-md-6" >
+        <div *ngIf="todoArr.length > 0; else notodo">
+        <app-todo-list (emitedittodo)="onedittodo($event)" (emitremovetodo)="ontodoremove($event)"
+            [gettodolist]="todoArr">
+        </app-todo-list>
+    </div>
+
+
+    <ng-template #notodo>
+        <div class="alert alert-info">NO TODOS ADDED YET!!!!!!!!!!!!!!!</div>
+    </ng-template></div></div>

@@ -1,0 +1,33 @@
+<div class="container">
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-bordered table-responsive">
+                <thead>
+                    <tr>
+                        <th>SR NO</th>
+                        <th>FIRST NAME</th>
+                        <th>LAST NAME</th>
+                        <th>EMAIL</th>
+                        <th>CONTACT</th>
+                        <th>EDIT</th>
+                        <th>REMOVE</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let stu of getstudata;let i = index">
+                        <td>{{i+1}}</td>
+                        <td>{{stu.fname}}</td>
+                        <td>{{stu.lname}}</td>
+                        <td>{{stu.email}}</td>
+                        <td>{{stu.contact}}</td>
+                        <td><button (click)="onstuEdit(stu)" class="btn btn-outline-primary">
+                                <mat-icon>edit</mat-icon></button>
+                        <td><button (click)="onstuRemove(stu.id)" class="btn btn-outline-danger">
+                                <mat-icon>delete</mat-icon></button>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
